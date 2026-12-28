@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090b0e">
+  <title>RINGCRAFT — Boxing, earned.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+  <header class="topbar">
+    <a class="brand" href="#home" aria-label="Ringcraft home"><span class="brand-mark">R</span><span>RING<span class="brand-light">CRAFT</span></span></a>
+    <div class="top-center"><span class="live-dot"></span> THE FIGHT IS YOURS <span class="top-divider">/</span> SEASON 01</div>
+    <div class="profile"><span class="profile-rank">AMATEUR</span><span class="profile-name" id="headerName">J. CARTER</span><span class="avatar">JC</span></div>
+  </header>
+  <main id="app">
+    <section class="screen active" id="homeScreen">
+      <div class="hero-backdrop"><div class="arena-glow"></div><div class="hero-silhouette"><div class="sil-head"></div><div class="sil-body"></div><div class="sil-arm arm-a"></div><div class="sil-arm arm-b"></div></div><div class="hero-vignette"></div></div>
+      <div class="hero-content">
+        <p class="eyebrow"><span class="red-line"></span> BUILT IN THE GYM. PROVEN IN THE RING.</p>
+        <h1>EVERY ROUND<br><span>COUNTS.</span></h1>
+        <p class="hero-copy">No shortcuts. No easy nights. Lace up, step through the ropes, and write your name in the fight game.</p>
+        <div class="hero-actions"><button class="btn btn-primary" data-action="fight">STEP INTO THE RING <span>↗</span></button><button class="btn btn-ghost" data-action="career">CONTINUE CAREER <span>→</span></button></div>
+        <div class="hero-foot"><span class="hero-rule"></span><span>THE SWEET SCIENCE, REIMAGINED</span><span class="hero-coordinate">40°43' N&nbsp; 74°00' W</span></div>
+      </div>
+      <div class="hero-event"><div class="event-label"><span class="live-dot"></span> TONIGHT'S MAIN EVENT</div><div class="event-names"><b>J. CARTER</b><span>VS</span><b>M. VEGA</b></div><div class="event-meta">WELTERWEIGHT · 4 ROUNDS · BROOKLYN, NY</div></div>
+      <nav class="main-nav" aria-label="Main menu">
+        <button class="nav-item selected" data-action="fight"><span class="nav-icon">◉</span><span>FIGHT NIGHT</span><small>01</small></button>
+        <button class="nav-item" data-action="career"><span class="nav-icon">◷</span><span>MY CAREER</span><small>02</small></button>
+        <button class="nav-item" data-action="create"><span class="nav-icon">✳</span><span>FIGHTER</span><small>03</small></button>
+        <button class="nav-item" data-action="gym"><span class="nav-icon">⌁</span><span>THE GYM</span><small>04</small></button>
+        <button class="nav-item" data-action="records"><span class="nav-icon">▤</span><span>RECORDS</span><small>05</small></button>
+        <button class="nav-item" data-action="settings"><span class="nav-icon">⚙</span><span>SETTINGS</span><small>06</small></button>
+      </nav>
+    </section>
+    <section class="screen" id="hubScreen"><div class="page-heading"><button class="back-btn" data-action="home">←</button><div><p class="eyebrow">YOUR NEXT CHAPTER</p><h2 id="hubTitle">FIGHT NIGHT</h2></div><span class="heading-tag" id="hubTag">CAREER MODE · WELTERWEIGHT</span></div><div class="hub-layout"><div class="hub-main" id="hubMain"></div><aside class="hub-side" id="hubSide"></aside></div></section>
+    <section class="screen" id="fightScreen"><div class="fight-top"><div class="fight-brand">R<span>·</span>C <small>FIGHT NIGHT</small></div><div class="round-pill" id="roundLabel">ROUND 1 <span>·</span> 02:00</div><button class="fight-exit" data-action="pause">Ⅱ&nbsp; PAUSE</button></div><div class="arena-wrap"><canvas id="fightCanvas" aria-label="Boxing match gameplay"></canvas><div class="fight-overlay"><div class="fighter-hud hud-left"><div class="hud-name" id="playerFighterName">J. CARTER</div><div class="hud-meta">BROOKLYN, NY <span>·</span> ORTHODOX</div><div class="meter-label">CONDITION <b id="playerHealthText">100</b></div><div class="meter"><i id="playerHealth"></i></div><div class="meter-label stamina-label">STAMINA <b id="playerStaminaText">100</b></div><div class="meter stamina-meter"><i id="playerStamina"></i></div></div><div class="fighter-hud hud-right"><div class="hud-name" id="opponentName">M. VEGA</div><div class="hud-meta">QUEENS, NY <span>·</span> SOUTHPAW</div><div class="meter-label">CONDITION <b id="opponentHealthText">100</b></div><div class="meter"><i id="opponentHealth"></i></div><div class="meter-label stamina-label">STAMINA <b id="opponentStaminaText">100</b></div><div class="meter stamina-meter"><i id="opponentStamina"></i></div></div></div><div class="fight-toast" id="fightToast">ROUND 1 — BOX!</div><div class="knockdown-count" id="countOverlay"></div><div class="corner-tip" id="cornerTip">JAB <kbd>J</kbd> &nbsp; CROSS <kbd>K</kbd> &nbsp; HOOK <kbd>U</kbd> &nbsp; BLOCK <kbd>SPACE</kbd></div></div><div class="fight-bottom"><div class="fight-stat"><span>LANDED</span><b id="landedCount">0 <i>/ 0</i></b></div><div class="fight-stat"><span>ACCURACY</span><b id="accuracy">—</b></div><div class="fight-stat"><span>ROUND SCORE</span><b id="roundScore">0 — 0</b></div><div class="fight-controls"><span>MOVE <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></span><span>BODY <kbd>↓</kbd> + PUNCH</span><span>SLIP <kbd>SHIFT</kbd></span><span>CLINCH <kbd>C</kbd></span></div></div></section>
+    <section class="screen" id="resultScreen"><div class="result-wrap" id="resultContent"></div></section>
+    <div class="modal-backdrop" id="modalBackdrop" hidden><div class="modal" role="dialog" aria-modal="true"><button class="modal-close" data-action="close-modal">×</button><div id="modalContent"></div></div></div>
+  </main>
+  <div class="toast" id="appToast" role="status" aria-live="polite"></div>
+  <script src="game.js"></script>
+</body>
+</html>
